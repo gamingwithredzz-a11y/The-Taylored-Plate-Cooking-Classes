@@ -52,3 +52,6 @@ test('manager HUD feed is private, replay-safe and synchronizes competing manage
   assert.equal((await call('/api/orders',{cookie})).data.orders[0].status,'Accepted');
  }finally{app.close()}
 });
+
+
+ test('Sunday testing exception is limited to December 6 in SLT',async()=>{const {openAt}=await import('./order-core.mjs');assert.equal(openAt(new Date('2026-12-06T08:00:00Z')),true);assert.equal(openAt(new Date('2026-12-07T07:59:59Z')),true);assert.equal(openAt(new Date('2026-12-07T08:00:00Z')),false);assert.equal(openAt(new Date('2026-12-13T20:00:00Z')),false);assert.equal(openAt(new Date('2026-12-05T20:00:00Z')),true);});

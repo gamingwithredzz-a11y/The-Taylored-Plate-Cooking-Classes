@@ -20,8 +20,10 @@ export function deliveryURL(raw) {
   } catch { return null; }
 }
 export function openAt(date = new Date()) {
-  const parts = new Intl.DateTimeFormat('en-US', { timeZone:'America/Los_Angeles', weekday:'short', hour:'numeric', hourCycle:'h23' }).formatToParts(date);
+  const parts = new Intl.DateTimeFormat('en-US', { timeZone:'America/Los_Angeles', year:'numeric', month:'2-digit', day:'2-digit', weekday:'short', hour:'numeric', hourCycle:'h23' }).formatToParts(date);
   const value = key => parts.find(p => p.type === key).value;
+  // One-day demo exception; normal Sunday closure resumes automatically.
+  if (`${value('year')}-${value('month')}-${value('day')}` === '2026-12-06') return true;
   return value('weekday') !== 'Sun' && +value('hour') >= 10 && +value('hour') < 19;
 }
 function fail(status, message) { throw Object.assign(new Error(message), { status }); }
